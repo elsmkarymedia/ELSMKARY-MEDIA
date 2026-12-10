@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f26a21">
+<meta name="description" content="طلباتك هنا – السادات. كل احتياجاتك من محلات مدينة السادات في مكان واحد.">
+<title>طلباتك هنا – السادات</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+:root{--orange:#f26a21;--dark:#242424;--gray:#777;--light:#f6f6f6;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--light);font-family:'Cairo',sans-serif;color:var(--dark)}
+button,input{font-family:inherit}
+a{text-decoration:none;color:inherit}
+header{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px #0000000c}
+.top{max-width:1200px;margin:auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-size:23px;font-weight:900;color:var(--orange)}
+.logo small{display:block;font-size:11px;color:#555;font-weight:600}
+.location{font-size:13px;color:#555}
+.search{max-width:1200px;margin:auto;padding:0 18px 14px}
+.search input{width:100%;border:1px solid #eee;border-radius:14px;padding:13px 16px;font-size:15px;outline:none;background:#fafafa}
+.search input:focus{border-color:var(--orange)}
+.container{max-width:1200px;margin:auto;padding:20px 18px}
+.hero{background:linear-gradient(120deg,#f26a21,#ff9b48);color:#fff;padding:30px 25px;border-radius:22px;position:relative;overflow:hidden}
+.hero h1{font-size:27px;margin:0 0 8px;font-weight:900}
+.hero p{margin:0 0 17px}
+.hero button{border:0;background:white;color:var(--orange);padding:10px 22px;border-radius:12px;font-weight:800;cursor:pointer}
+.hero:after{content:"🛍️";position:absolute;left:35px;bottom:5px;font-size:75px;opacity:.25}
+.section-title{font-size:20px;font-weight:900;margin:28px 0 15px}
+.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.cat{border:0;background:#fff;border-radius:16px;padding:15px 5px;cursor:pointer;box-shadow:0 3px 12px #00000008;transition:.2s}
+.cat:hover,.cat.active{background:#fff0e7;outline:2px solid var(--orange)}
+.cat span{display:block;font-size:25px;margin-bottom:5px}
+.cat b{font-size:12px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.toolbar select{padding:9px 12px;border:1px solid #ddd;border-radius:10px;background:white}
+.stores{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.store{background:#fff;border-radius:17px;padding:16px;box-shadow:0 3px 14px #00000008;transition:.2s}
+.store:hover{transform:translateY(-3px);box-shadow:0 8px 22px #00000010}
+.store-head{display:flex;align-items:center;gap:12px}
+.store-icon{width:55px;height:55px;border-radius:15px;background:#fff0e7;display:grid;place-items:center;font-size:27px;flex-shrink:0}
+.store h3{margin:0;font-size:15px}
+.store small{color:var(--gray)}
+.status{display:inline-block;margin-top:8px;background:#fff4df;color:#966000;padding:4px 9px;border-radius:20px;font-size:10px}
+.store p{font-size:12px;color:#777;line-height:1.8;margin:10px 0}
+.store-actions{display:flex;gap:8px;margin-top:10px}
+.store-actions button{flex:1;border:0;border-radius:10px;padding:9px;font-weight:800;cursor:pointer;font-size:12px}
+.details{background:#fff0e7;color:var(--orange)}
+.contact{background:var(--orange);color:#fff}
+.empty{background:#fff;padding:30px;text-align:center;border-radius:15px;color:#777;grid-column:1/-1}
+.join{background:#242424;color:#fff;padding:25px;border-radius:20px;margin-top:30px}
+.join h2{margin:0 0 8px}
+.join button{background:var(--orange);color:#fff;border:0;border-radius:10px;padding:11px 20px;font-weight:800;cursor:pointer}
+footer{background:#fff;margin-top:35px;padding:25px 18px;text-align:center;color:#777;font-size:12px}
+footer strong{color:var(--orange)}
+.bottom-nav{display:none}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:50;align-items:center;justify-content:center;padding:15px}
+.modal-box{background:#fff;width:100%;max-width:440px;border-radius:20px;padding:22px;position:relative}
+.close{position:absolute;left:15px;top:12px;border:0;background:#eee;border-radius:50%;width:32px;height:32px;cursor:pointer}
+.modal-box h2{font-size:20px;margin:5px 0}
+.modal-box p{font-size:13px;line-height:2;color:#666}
+@media(max-width:750px){
+.categories{grid-template-columns:repeat(3,1fr);gap:9px}
+.stores{grid-template-columns:repeat(2,1fr);gap:10px}
+.store{padding:12px}
+.store-icon{width:43px;height:43px;font-size:22px}
+.store h3{font-size:13px}
+.store-actions{flex-direction:column}
+.hero h1{font-size:22px}
+.hero:after{font-size:48px;left:10px}
+.bottom-nav{display:flex;position:fixed;bottom:0;right:0;left:0;background:white;z-index:30;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -3px 15px #00000010}
+.bottom-nav a{font-size:11px;text-align:center;color:#555}
+.bottom-nav span{display:block;font-size:19px}
+body{padding-bottom:65px}
+}
+@media(max-width:380px){.stores{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="logo">طلباتك هنا<small>طلباتك بين إيديك</small></div>
+    <div class="location">📍 مدينة السادات</div>
+  </div>
+  <div class="search"><input id="search" type="search" placeholder="بتدور على محل أو خدمة معينة؟"></div>
+</header>
+<main class="container">
+  <section class="hero">
+    <h1>كل طلباتك في مكان واحد!</h1>
+    <p>كل احتياجاتك من محلات مدينة السادات في مكان واحد.</p>
+    <button onclick="document.getElementById('storesSection').scrollIntoView({behavior:'smooth'})">اكتشف المحلات</button>
+  </section>
+  <h2 class="section-title">تسوق حسب القسم</h2>
+  <div class="categories" id="categories"></div>
+  <section id="storesSection">
+    <div class="toolbar">
+      <h2 class="section-title">محلات مدينة السادات</h2>
+      <select id="sort"><option value="default">ترتيب المحلات</option><option value="name">الاسم أبجديًا</option></select>
+    </div>
+    <div class="stores" id="stores"></div>
+  </section>
+  <section class="join">
+    <h2>عندك محل في مدينة السادات؟</h2>
+    <p>انضم لطلباتك هنا واعرض نشاطك لعملاء المدينة.</p>
+    <button onclick="suggestStore()">سجل محلك الآن</button>
+  </section>
+</main>
+<footer id="footer">
+  <strong>طلباتك هنا – السادات</strong>
+  <p>طلباتك بين إيديك ❤️</p>
+  <p>للتواصل مع الإدارة:</p>
+  <p>01030085653 – 01070500272 – 01090104612</p>
+  <p>© 2026 جميع الحقوق محفوظة</p>
+</footer>
+<nav class="bottom-nav">
+  <a href="#"><span>🏠</span>الرئيسية</a>
+  <a href="#categories"><span>📂</span>الأقسام</a>
+  <a href="#storesSection"><span>🏪</span>المحلات</a>
+  <a href="#storesSection" onclick="document.getElementById('search').focus()"><span>🔎</span>بحث</a>
+  <a href="#footer"><span>☎️</span>تواصل</a>
+</nav>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box"><button class="close" onclick="closeModal()">✕</button><div id="modalContent"></div></div>
+</div>
+<script>
+const categories=[
+{id:'all',name:'الكل',icon:'🛍️'},
+{id:'restaurants',name:'مطاعم',icon:'🍔'},
+{id:'pharmacies',name:'صيدليات',icon:'💊'},
+{id:'supermarket',name:'سوبر ماركت',icon:'🛒'},
+{id:'produce',name:'خضار وفاكهة',icon:'🥬'},
+{id:'butchery',name:'جزارة',icon:'🥩'},
+{id:'bakery',name:'مخابز وحلويات',icon:'🍰'},
+{id:'cafes',name:'كافيهات',icon:'☕'},
+{id:'fashion',name:'ملابس وتسوق',icon:'👕'},
+{id:'electronics',name:'إلكترونيات',icon:'📱'},
+{id:'services',name:'خدمات',icon:'🧰'}
+];
+/* بيانات أولية من أدلة عامة وخرائط أعمال.
+   جميع السجلات تحتاج تأكيد أصحاب الأنشطة قبل اعتمادها. */
+const stores=[
+{name:'Shami Restaurant Food Syrian',cat:'restaurants',icon:'🥙',phone:'01097692950',address:'مول الشهامة، أمام مول السلام، شارع أبو بكر الصديق'},
+{name:'مطعم الشامي 2',cat:'restaurants',icon:'🍗',phone:'01012716500',address:'شارع عمرو بن العاص'},
+{name:'مطعم طيبة للأكلات السورية',cat:'restaurants',icon:'🍽️',phone:'01020634815',address:'شارع أبو بكر الصديق'},
+{name:'قرية العز للمأكولات البدوية والمشويات والمندي',cat:'restaurants',icon:'🔥',phone:'01066129444',address:'الطريق الصحراوي، كم 90، مدخل السادات الصناعي'},
+{name:'Euphoria Lounge',cat:'restaurants',icon:'🍴',phone:'01050006426',address:'مول سفن ستارز'},
+{name:'صيدلية الدكتورة سمر',cat:'pharmacies',icon:'💊',phone:'01025366611',address:'شارع أبو بكر الصديق'},
+{name:'صيدلية د. هشام عزام',cat:'pharmacies',icon:'💊',phone:'01118956584',address:'المنطقة السكنية الثالثة'},
+{name:'صيدلية د. سمعان',cat:'pharmacies',icon:'💊',phone:'01284920380',address:'بجوار نادي المهندسين'},
+{name:'صيدلية مصر',cat:'pharmacies',icon:'💊',phone:'01552462008',address:'مدينة السادات'},
+{name:'صيدليات عابدين',cat:'pharmacies',icon:'💊',phone:'01125500054',address:'محور خدمات الحي الثاني'},
+{name:'سبينيس ماركت',cat:'supermarket',icon:'🛒',phone:'16005',address:'مول سفن ستارز'},
+{name:'خير زمان ماركت',cat:'supermarket',icon:'🛍️',phone:'16007',address:'المنطقة السكنية الثالثة'},
+{name:'زينة ستور – ZENA Store',cat:'supermarket',icon:'🛒',phone:'01060989312',address:'سوق المنطقة الثالثة'},
+{name:'سوبر ماركت الروضة',cat:'supermarket',icon:'🛒',phone:'',address:'شارع سوق المنطقة الأولى التجاري'},
+{name:'ماركت أولاد عيسى',cat:'supermarket',icon:'🛒',phone:'01099129700',address:'مول المنطقة 28'},
+{name:'زهرة للخضار والفاكهة',cat:'produce',icon:'🥬',phone:'01141044440',address:'سيتي مول'},
+{name:'القصبي للفواكه والخضروات',cat:'produce',icon:'🍎',phone:'01091978013',address:'سوق المنطقة الأولى'},
+{name:'المصطفى للخضروات والفواكه',cat:'produce',icon:'🥦',phone:'01012754513',address:'مدينة السادات'},
+{name:'هيلثي ماركت',cat:'produce',icon:'🥑',phone:'01010857597',address:'مول بيراميدز'},
+{name:'فواكه وخضروات حدوته',cat:'produce',icon:'🍊',phone:'',address:'سوق المنطقة الأولى'},
+{name:'جزارة أولاد سلامة',cat:'butchery',icon:'🥩',phone:'010033703405',address:'72 شارع عبد الرحمن بن عوف'},
+{name:'جزارة أولاد مدكور',cat:'butchery',icon:'🥩',phone:'01055782260',address:'النيل مول، أمام السوق'},
+{name:'جزارة مكة',cat:'butchery',icon:'🥩',phone:'01060565522',address:'سوق المنطقة الأولى'},
+{name:'جزارة الخير والهنا',cat:'butchery',icon:'🥩',phone:'01157994795',address:'مول مون لايت، المنطقة 15'},
+{name:'جزارة البركة',cat:'butchery',icon:'🥩',phone:'',address:'مول جرين جولف، المنطقة 23'},
+{name:'حلواني على بابا',cat:'bakery',icon:'🍰',phone:'01202223590',address:'مول السلام، المنطقة الأولى'},
+{name:'حلواني لاروز',cat:'bakery',icon:'🧁',phone:'',address:'مدينة السادات'},
+{name:'مخبز الصعايدة بسوزان',cat:'bakery',icon:'🥐',phone:'01067697303',address:'مدينة السادات'},
+{name:'مخبز المدينة الجامعية',cat:'bakery',icon:'🍞',phone:'',address:'مدينة السادات'},
+{name:'مخبز وحلواني العلوي',cat:'bakery',icon:'🍩',phone:'010033372053',address:'مول سفن ستارز'},
+{name:'فاير كافيه',cat:'cafes',icon:'☕',phone:'01090152528',address:'طريق عز'},
+{name:'فيلا روز كافيه',cat:'cafes',icon:'🌹',phone:'01001393610',address:'بلازا ستريب'},
+{name:'قصر الإماراتية',cat:'cafes',icon:'☕',phone:'01212209552',address:'بجوار نادي المهندسين'},
+{name:'قهوة العمدة',cat:'cafes',icon:'☕',phone:'01004257715',address:'مدينة السادات'},
+{name:'كافيه لاروز',cat:'cafes',icon:'🍵',phone:'01147921495',address:'المنطقة السكنية الثالثة'},
+{name:'سلطانة مول',cat:'fashion',icon:'👗',phone:'01201273729',address:'سيتي مول'},
+{name:'مارتينو للملابس الجاهزة',cat:'fashion',icon:'👕',phone:'',address:'مدينة السادات'},
+{name:'El Pasha Sons',cat:'fashion',icon:'👔',phone:'01002848561',address:'شارع المهدي'},
+{name:'Men’s Club',cat:'fashion',icon:'👕',phone:'01069353406',address:'المنطقة الرابعة'},
+{name:'قطونيل & فيجا',cat:'fashion',icon:'🧥',phone:'01000870887',address:'المنطقة الأولى'},
+{name:'FixiTPro',cat:'electronics',icon:'💻',phone:'01036772107',address:'مول بيراميدز'},
+{name:'VEGA Laptop',cat:'electronics',icon:'💻',phone:'01096553239',address:'مول الرابعة'},
+{name:'B.TECH – فرع السادات',cat:'electronics',icon:'📱',phone:'',address:'مول الزهور'},
+{name:'توينز تكنولوجي',cat:'electronics',icon:'🖥️',phone:'01005339088',address:'مول دار مصر'},
+{name:'DHL Service Point',cat:'services',icon:'📦',phone:'',address:'سيتي مول'},
+{name:'Turbo EG ElSadat',cat:'services',icon:'🚚',phone:'',address:'مدينة السادات'}
+];
+let activeCategory='all';
+function renderCategories(){
+document.getElementById('categories').innerHTML=categories.map(function(c){
+return '<button class="cat '+(activeCategory===c.id?'active':'')+'" onclick="selectCategory(\''+c.id+'\')"><span>'+c.icon+'</span><b>'+c.name+'</b></button>';
+}).join('');
+}
+function renderStores(){
+const q=document.getElementById('search').value.trim().toLowerCase();
+let list=stores.filter(function(s){
+return (activeCategory==='all'||s.cat===activeCategory)&&((s.name+' '+s.address).toLowerCase().includes(q));
+});
+if(document.getElementById('sort').value==='name')list.sort(function(a,b){return a.name.localeCompare(b.name,'ar');});
+document.getElementById('stores').innerHTML=list.length?list.map(function(s){
+const i=stores.indexOf(s);
+return '<article class="store"><div class="store-head"><div class="store-icon">'+s.icon+'</div><div><h3>'+escapeHTML(s.name)+'</h3><small>'+((categories.find(function(c){return c.id===s.cat})||{}).name||'')+'</small></div></div><span class="status">⚠ بيانات تحتاج مراجعة</span><p>📍 '+escapeHTML(s.address||'العنوان غير متاح')+'</p><div class="store-actions"><button class="details" onclick="showDetails('+i+')">التفاصيل</button><button class="contact" onclick="contactStore('+i+')">تواصل</button></div></article>';
+}).join(''):'<div class="empty">مفيش نتائج في القسم ده حاليًا.</div>';
+}
+function selectCategory(id){
+activeCategory=id;renderCategories();renderStores();
+document.getElementById('storesSection').scrollIntoView({behavior:'smooth'});
+}
+function showDetails(index){
+const s=stores[index];
+document.getElementById('modalContent').innerHTML='<div style="font-size:40px">'+s.icon+'</div><h2>'+escapeHTML(s.name)+'</h2><p>القسم: '+((categories.find(function(c){return c.id===s.cat})||{}).name||'')+'</p><p>📍 العنوان: '+escapeHTML(s.address||'غير متاح')+'</p><p>☎️ الهاتف: '+(s.phone?escapeHTML(s.phone):'غير متاح')+'</p><span class="status">بيانات أولية – تحتاج مراجعة صاحب النشاط</span><p>المنيو والطلبات المباشرة لهذا النشاط غير متاحة حتى يتم تأكيد بياناته وإضافة منتجاته.</p>';
+document.getElementById('modal').style.display='flex';
+}
+function contactStore(index){
+const s=stores[index];
+if(!s.phone){alert('رقم التواصل غير متاح حاليًا. تقدر تتواصل مع إدارة طلباتك هنا.');window.open('https://wa.me/201030085653','_blank');return;}
+const phone=s.phone.replace(/\D/g,'');
+if(phone.length===5){alert('ده رقم خدمة عملاء السلسلة وليس رقمًا مباشرًا للفرع. تواصل مع الإدارة للتأكد.');return;}
+window.open('https://wa.me/'+(phone.startsWith('20')?phone:'2'+phone),'_blank');
+}
+function suggestStore(){
+const msg='مرحبًا، أرغب في إضافة نشاطي التجاري إلى منصة طلباتك هنا – السادات.';
+window.open('https://wa.me/201030085653?text='+encodeURIComponent(msg),'_blank');
+}
+function closeModal(){document.getElementById('modal').style.display='none';}
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});
+}
+document.getElementById('search').addEventListener('input',renderStores);
+document.getElementById('sort').addEventListener('change',renderStores);
+renderCategories();renderStores();
+</script>
+</body>
+</html>
