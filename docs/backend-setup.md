@@ -2,18 +2,21 @@
 
 ## Architecture
 - Frontend: `app/` (static PWA; public website root is untouched).
-- Backend target: Supabase Auth + Postgres + Row Level Security.
+- Backend: Supabase Auth + Postgres + Row Level Security.
 - Migration: `supabase/migrations/001_initial_schema.sql`.
+- Browser client: `app/supabase-config.js` uses the public Project URL and publishable key.
 
-## Create the backend project
-1. Create a Supabase project in the ELSMKARY MEDIA organization.
-2. Open SQL Editor and run the complete migration in `supabase/migrations/001_initial_schema.sql`.
-3. In Project Settings → API, copy the Project URL and the publishable/anon key.
-4. Add those two public client settings to the app configuration in the next integration step. Never put the service_role key in browser code, GitHub, or a public environment variable.
+## Activate the database
+1. Open the Supabase project dashboard.
+2. Open SQL Editor → New query.
+3. Copy the complete contents of `supabase/migrations/001_initial_schema.sql` from this repository.
+4. Paste it into SQL Editor and press Run.
+5. Confirm the tables exist under Database → Tables.
 
-## Bootstrap the first owner
-1. Sign up the owner's account through Supabase Auth.
-2. In SQL Editor, run the following query, replacing the email with the exact owner account email:
+## Authentication and first owner
+1. Open the app at its deployed `/app/` path and use the دخول tab to create the owner's account.
+2. If email confirmation is enabled, confirm the email first.
+3. In Supabase SQL Editor, run the query below, replacing the email with the exact verified owner account email:
 
 ```sql
 update public.profiles p
@@ -22,7 +25,7 @@ from auth.users u
 where p.id = u.id and lower(u.email) = lower('OWNER_EMAIL_HERE');
 ```
 
-3. Confirm the matching profile has role `owner`. Do not promote users based only on a name or an unverified email.
+4. Confirm the profile role is `owner`. Do not promote users based only on a name or an unverified email.
 
 ## Roles
 - owner: overall platform owner.
@@ -33,7 +36,7 @@ where p.id = u.id and lower(u.email) = lower('OWNER_EMAIL_HERE');
 
 ## Security notes
 - RLS is enabled on all business tables.
-- Browser code must use only the publishable/anon key.
-- Never expose the service_role key.
-- For production, add verified email signup, password reset, rate limits, backups, file-storage policies, and an audited server-side path for role changes.
-- Staff role changes must not be self-service. Keep owner/admin changes under trusted administrative control.
+- Browser code uses only the publishable key; it is designed for client-side exposure.
+- Never expose the service_role key in browser code, GitHub, or public environment variables.
+- The shadcn Supabase Library blocks and Next.js SSR package are not required by this static HTML app.
+- Before production, test every role and RLS policy, configure password reset and verified email signup, rate limits, backups, and storage policies. Role changes must remain under trusted administrative control.
