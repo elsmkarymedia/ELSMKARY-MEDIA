@@ -1,0 +1,11 @@
+{
+  "name": "ELSMKARY MEDIA Workspace",
+  "short_name": "ELSMKARY",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "description": "منصة ELSMKARY MEDIA لإدارة الخدمات وطلبات العملاء"
+}
