@@ -95,7 +95,16 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:#8e887c;font-size:1
 const menuBtn=document.getElementById('menuBtn');
 const navLinks=document.getElementById('navLinks');
 menuBtn.addEventListener('click',()=>{const opened=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(opened));});
-navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',function(e){
+ const id=this.getAttribute('href');
+ const target=document.querySelector(id);
+ if(!target)return;
+ e.preventDefault();
+ navLinks.classList.remove('open');
+ menuBtn.setAttribute('aria-expanded','false');
+ target.scrollIntoView({behavior:'smooth',block:'start'});
+ if(history.replaceState)history.replaceState(null,'',id);
+}));
 document.getElementById('releaseForm').addEventListener('submit',function(e){
  e.preventDefault();
  if(!this.reportValidity())return;
@@ -113,7 +122,7 @@ document.getElementById('releaseForm').addEventListener('submit',function(e){
  'تفاصيل إضافية: '+(v('notes')||'لا يوجد')
  ].join('\n');
  document.getElementById('formStatus').textContent='هيتم فتح واتساب برسالة طلبك للمراجعة.';
- window.open('https://wa.me/201030085653?text='+encodeURIComponent(msg),'_blank','noopener');
+ window.location.assign('https://wa.me/201030085653?text='+encodeURIComponent(msg));
 });
 </script>
 </body>
